@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI Seni Musik Kelas X SMKN 1 Gedangsari</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#FF6B35',
+                            yellow: '#F7C59F',
+                            teal: '#2A9D8F',
+                            blue: '#004E89',
+                            dark: '#1F2937',
+                            lightBg: '#FFFDF9',
+                            purple: '#7209B7'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Fredoka', 'sans-serif'],
+                        body: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FFF8F0;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .card-shadow {
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.06);
+        }
+        .bounce-gentle {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .drag-item {
+            cursor: grab;
+            user-select: none;
+        }
+        .drag-item:active {
+            cursor: grabbing;
+        }
+        .drop-zone.highlight {
+            border-color: #2A9D8F;
+            background-color: #E6F4F1;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER & NAVBAR -->
+    <header class="bg-gradient-to-r from-orange-500 via-amber-500 to-teal-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-orange-500 text-2xl shadow-inner font-bold">
+                    🎵
+                </div>
+                <div>
+                    <span class="bg-white/20 text-xs px-2 py-0.5 rounded-full font-semibold uppercase tracking-wider">SMK Negeri 1 Gedangsari</span>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-wide">E-Musik Interaktif X</h1>
+                </div>
+            </div>
+
+            <!-- NAVIGATION MENU -->
+            <nav class="flex flex-wrap gap-1 sm:gap-2">
+                <button onclick="switchTab('materi')" id="nav-materi" class="nav-btn bg-white/20 hover:bg-white/30 text-white font-semibold px-3 py-2 rounded-xl text-sm transition flex items-center gap-1.5 active-nav">
+                    <i class="fa-solid fa-book-open"></i> <span>Materi</span>
+                </button>
+                <button onclick="switchTab('aktivitas')" id="nav-aktivitas" class="nav-btn bg-white/20 hover:bg-white/30 text-white font-semibold px-3 py-2 rounded-xl text-sm transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-gamepad"></i> <span>Aktivitas</span>
+                </button>
+                <button onclick="switchTab('simulasi')" id="nav-simulasi" class="nav-btn bg-white/20 hover:bg-white/30 text-white font-semibold px-3 py-2 rounded-xl text-sm transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-sliders"></i> <span>Simulasi Lab</span>
+                </button>
+                <button onclick="switchTab('kuis')" id="nav-kuis" class="nav-btn bg-white/20 hover:bg-white/30 text-white font-semibold px-3 py-2 rounded-xl text-sm transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-pen-to-square"></i> <span>Kuis (10 Soal)</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- TEACHER GREETING BANNER -->
+    <section class="max-w-7xl mx-auto px-4 mt-6 w-full">
+        <div class="bg-gradient-to-r from-teal-500 to-emerald-600 rounded-3xl p-5 md:p-6 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-white rounded-full p-1 shadow-lg overflow-hidden flex items-center justify-center text-3xl bg-amber-100">
+                        👨‍🏫
+                    </div>
+                    <span class="absolute bottom-0 right-0 bg-orange-500 text-xs px-1.5 py-0.5 rounded-full border-2 border-white">Guru</span>
+                </div>
+                <div>
+                    <h2 class="text-xl md:text-2xl font-bold font-heading">Sugeng Prawita! Selamat Belajar Siswa SMKN 1 Gedangsari!</h2>
+                    <p class="text-sm md:text-base text-teal-100 mt-1">
+                        Halo siswa-siswi hebat Kelas X SMKN 1 Gedangsari! Mari kita bedah keajaiban bunyi, klasifikasi alat musik, hingga teknik memainkannya dengan cara yang seru dan menyenangkan.
+                    </p>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <span class="bg-white/20 text-xs md:text-sm px-3 py-1.5 rounded-full backdrop-blur-sm"><i class="fa-solid fa-graduation-cap"></i> Seni Budaya / Musik</span>
+                <span class="bg-white/20 text-xs md:text-sm px-3 py-1.5 rounded-full backdrop-blur-sm"><i class="fa-solid fa-location-dot"></i> Gedangsari, Gunungkidul</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="max-w-7xl mx-auto px-4 py-6 w-full flex-grow">
+
+        <!-- SECTION 1: MATERI -->
+        <section id="tab-materi" class="tab-content block space-y-6">
+            
+            <!-- SUB TAB MATERI -->
+            <div class="flex flex-wrap gap-2 border-b border-orange-200 pb-3">
+                <button onclick="switchSubMateri('m1')" id="subnav-m1" class="submateri-btn bg-orange-500 text-white font-bold px-4 py-2 rounded-xl text-sm shadow">
+                    1. Bunyi dalam Musik
+                </button>
+                <button onclick="switchSubMateri('m2')" id="subnav-m2" class="submateri-btn bg-white hover:bg-orange-100 text-slate-700 font-semibold px-4 py-2 rounded-xl text-sm shadow">
+                    2. Sumber Bunyi (Hornbostel-Sachs)
+                </button>
+                <button onclick="switchSubMateri('m3')" id="subnav-m3" class="submateri-btn bg-white hover:bg-orange-100 text-slate-700 font-semibold px-4 py-2 rounded-xl text-sm shadow">
+                    3. Unsur-Unsur Musik
+                </button>
+                <button onclick="switchSubMateri('m4')" id="subnav-m4" class="submateri-btn bg-white hover:bg-orange-100 text-slate-700 font-semibold px-4 py-2 rounded-xl text-sm shadow">
+                    4. Teknik Memainkan Alat Musik
+                </button>
+            </div>
+
+            <!-- MATERI 1: BUNYI DALAM MUSIK -->
+            <div id="submateri-m1" class="submateri-content block space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-orange-100">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="p-3 bg-orange-100 text-orange-600 rounded-2xl text-xl font-bold"><i class="fa-solid fa-wave-square"></i></span>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">Apa Itu Bunyi Musik?</h3>
+                                <p class="text-xs text-slate-500">Konsep Fisika dasar & Estetika Musik</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed text-sm mb-4">
+                            <strong>Bunyi</strong> terjadi karena adanya getaran dari suatu benda yang merambat melalui medium (udara, air, benda padat) hingga sampai ke telinga manusia.
+                        </p>
+                        <div class="bg-amber-50 p-4 rounded-2xl border-l-4 border-amber-400 text-sm space-y-2">
+                            <p class="font-semibold text-amber-900">Perbedaan Bunyi & Nada:</p>
+                            <ul class="list-disc list-inside text-amber-800 space-y-1 text-xs md:text-sm">
+                                /><strong>Nada (Tone):</strong> Bunyi yang memiliki frekuensi getaran teratur (Contoh: suara piano, suling bambu, bonang).
+                                /><strong>Desah/Kebisingan (Noise):</strong> Bunyi dengan frekuensi getaran tidak teratur (Contoh: suara gemerisik daun, gemuruh mesin motor).
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-orange-100 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-sliders text-teal-600"></i> Karakteristik Bunyi Musik
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div class="bg-teal-50 p-3 rounded-2xl text-center">
+                                    <div class="text-teal-600 font-bold text-lg">Frekuensi</div>
+                                    <p class="text-xs text-slate-600 mt-1">Jumlah getaran/detik (Hz). Menentukan <strong>Tinggi / Rendah</strong> nada.</p>
+                                </div>
+                                <div class="bg-blue-50 p-3 rounded-2xl text-center">
+                                    <div class="text-blue-600 font-bold text-lg">Amplitudo</div>
+                                    <p class="text-xs text-slate-600 mt-1">Lebar simpangan getaran. Menentukan <strong>Keras / Lembut</strong> suara.</p>
+                                </div>
+                                <div class="bg-purple-50 p-3 rounded-2xl text-center">
+                                    <div class="text-purple-600 font-bold text-lg">Timbre</div>
+                                    <p class="text-xs text-slate-600 mt-1">Warna suara khas yang membedakan instrumen satu dan lainnya.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Demo Audio -->
+                        <div class="mt-4 p-4 bg-slate-900 text-white rounded-2xl">
+                            <p class="text-xs font-semibold text-amber-400 mb-2"><i class="fa-solid fa-volume-high"></i> Coba Dengarkan Perbedaan Timbre!</p>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="playSynthTone('sine', 440)" class="bg-slate-700 hover:bg-slate-600 py-2 rounded-xl text-xs font-bold transition">Sine (Lembut)</button>
+                                <button onclick="playSynthTone('triangle', 440)" class="bg-slate-700 hover:bg-slate-600 py-2 rounded-xl text-xs font-bold transition">Triangle (Hangat)</button>
+                                <button onclick="playSynthTone('sawtooth', 440)" class="bg-slate-700 hover:bg-slate-600 py-2 rounded-xl text-xs font-bold transition">Saw (Tajam/Brass)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MATERI 2: SUMBER BUNYI (HORNBOSTEL-SACHS) -->
+            <div id="submateri-m2" class="submateri-content hidden space-y-6">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-orange-100">
+                    <h3 class="text-2xl font-bold font-heading text-slate-800 mb-2">Klasifikasi Alat Musik (Hornbostel-Sachs)</h3>
+                    <p class="text-slate-600 text-sm mb-6">Sistem pengelompokan instrumen musik berdasarkan bagian yang bergetar sebagai sumber bunyinya.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                        <!-- Idiophone -->
+                        <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 text-center hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-amber-500 text-white rounded-full flex items-center justify-center mx-auto mb-3 text-xl font-bold">🔔</div>
+                            <h4 class="font-bold text-amber-900">IDIOFON</h4>
+                            <p class="text-xs text-amber-800 mt-1 mb-3">Sumber bunyi berasal dari <em>badan alat musik itu sendiri</em> saat dipukul/digoyang.</p>
+                            <span class="inline-block bg-amber-200 text-amber-900 text-xs px-2 py-1 rounded-full font-semibold">Contoh: Bonang, Angklung, Gong, Triangle</span>
+                        </div>
+
+                        <!-- Membranophone -->
+                        <div class="bg-rose-50 p-4 rounded-2xl border border-rose-200 text-center hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-rose-500 text-white rounded-full flex items-center justify-center mx-auto mb-3 text-xl font-bold">🥁</div>
+                            <h4 class="font-bold text-rose-900">MEMBRANOFON</h4>
+                            <p class="text-xs text-rose-800 mt-1 mb-3">Sumber bunyi dari <em>selaput/kulit/membran</em> yang direntangkan.</p>
+                            <span class="inline-block bg-rose-200 text-rose-900 text-xs px-2 py-1 rounded-full font-semibold">Contoh: Kendang, Drum, Rebana, Snare</span>
+                        </div>
+
+                        <!-- Chordophone -->
+                        <div class="bg-teal-50 p-4 rounded-2xl border border-teal-200 text-center hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-teal-500 text-white rounded-full flex items-center justify-center mx-auto mb-3 text-xl font-bold">🎸</div>
+                            <h4 class="font-bold text-teal-900">KORDOFON</h4>
+                            <p class="text-xs text-teal-800 mt-1 mb-3">Sumber bunyi berasal dari <em>dawai atau senar</em> yang dipetik/digesek.</p>
+                            <span class="inline-block bg-teal-200 text-teal-900 text-xs px-2 py-1 rounded-full font-semibold">Contoh: Gitar, Rebab, Biola, Kecapi</span>
+                        </div>
+
+                        <!-- Aerophone -->
+                        <div class="bg-sky-50 p-4 rounded-2xl border border-sky-200 text-center hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-sky-500 text-white rounded-full flex items-center justify-center mx-auto mb-3 text-xl font-bold">🎺</div>
+                            <h4 class="font-bold text-sky-900">AEROFON</h4>
+                            <p class="text-xs text-sky-800 mt-1 mb-3">Sumber bunyi berasal dari <em>getaran kolom udara</em> di dalam alat.</p>
+                            <span class="inline-block bg-sky-200 text-sky-900 text-xs px-2 py-1 rounded-full font-semibold">Contoh: Suling Bambu, Pianika, Saxophone, Terompet</span>
+                        </div>
+
+                        <!-- Electrophone -->
+                        <div class="bg-purple-50 p-4 rounded-2xl border border-purple-200 text-center hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-purple-500 text-white rounded-full flex items-center justify-center mx-auto mb-3 text-xl font-bold">🎹</div>
+                            <h4 class="font-bold text-purple-900">ELEKTROFON</h4>
+                            <p class="text-xs text-purple-800 mt-1 mb-3">Sumber bunyi dibangkitkan secara <em>elektronik / sirkuit listrik</em>.</p>
+                            <span class="inline-block bg-purple-200 text-purple-900 text-xs px-2 py-1 rounded-full font-semibold">Contoh: Keyboard, Synthesizer, Gitar Elektrik</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MATERI 3: UNSUR-UNSUR MUSIK -->
+            <div id="submateri-m3" class="submateri-content hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-orange-100 space-y-4">
+                        <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-music text-orange-500"></i> Unsur Utama Musik
+                        </h3>
+
+                        <div class="space-y-3">
+                            <div class="p-3 bg-orange-50 rounded-2xl">
+                                <span class="font-bold text-orange-900">1. Irama (Ritme):</span>
+                                <p class="text-xs text-slate-600 mt-0.5">Panjang pendeknya nada yang tersusun secara teratur mengikuti pola ketukan (birama).</p>
+                            </div>
+                            <div class="p-3 bg-teal-50 rounded-2xl">
+                                <span class="font-bold text-teal-900">2. Melodi:</span>
+                                <p class="text-xs text-slate-600 mt-0.5">Rangkaian nada-nada berurutan dengan tinggi-rendah beraturan yang membentuk gagasan lagu.</p>
+                            </div>
+                            <div class="p-3 bg-blue-50 rounded-2xl">
+                                <span class="font-bold text-blue-900">3. Harmoni:</span>
+                                <p class="text-xs text-slate-600 mt-0.5">Keselarasan paduan beberapa nada yang dibunyikan bersamaan (contoh: Akor/Chord gitar).</p>
+                            </div>
+                            <div class="p-3 bg-purple-50 rounded-2xl">
+                                <span class="font-bold text-purple-900">4. Tempo & Dinamika:</span>
+                                <p class="text-xs text-slate-600 mt-0.5">Tempo = Kecepatan musik (BPM). Dinamika = Keras lembutnya penyajian lagu (Piano/Forte).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Metronome Demo -->
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 rounded-3xl shadow-lg flex flex-col justify-between">
+                        <div>
+                            <span class="bg-teal-500 text-xs px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Demo Interaktif</span>
+                            <h3 class="text-xl font-bold font-heading text-amber-400 mt-2">Metronom Irama & Tempo</h3>
+                            <p class="text-xs text-slate-300 mt-1">Rasakan perbedaan tempo dalam musik SMK!</p>
+
+                            <div class="mt-6 text-center">
+                                <div id="bpm-display" class="text-5xl font-extrabold text-white font-heading">120 BPM</div>
+                                <p id="tempo-label" class="text-teal-400 font-semibold text-sm mt-1">Moderato (Sedang)</p>
+                            </div>
+
+                            <div class="mt-6">
+                                <input type="range" id="bpm-slider" min="60" max="200" value="120" oninput="updateTempo(this.value)" class="w-full accent-teal-400">
+                                <div class="flex justify-between text-xs text-slate-400 mt-1">
+                                    <span>60 BPM (Adagio)</span>
+                                    <span>120 BPM</span>
+                                    <span>200 BPM (Presto)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex gap-3">
+                            <button id="metronome-btn" onclick="toggleMetronome()" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-play"></i> Start Metronom
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MATERI 4: TEKNIK MEMAINKAN ALAT MUSIK -->
+            <div id="submateri-m4" class="submateri-content hidden space-y-6">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-orange-100">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">5 Teknik Utama Memainkan Instrument</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="p-4 bg-orange-50 rounded-2xl border border-orange-200">
+                            <div class="text-orange-600 font-bold text-lg mb-1">1. Dipukul (Percussive)</div>
+                            <p class="text-xs text-slate-600">Menggunakan stik atau telapak tangan.</p>
+                            <span class="text-xs font-semibold text-orange-800 mt-2 block">Kunci SMK: Perhatikan artikulasi pukulan Bonang / Kendang (Tak, Tung, Dhing).</span>
+                        </div>
+                        <div class="p-4 bg-teal-50 rounded-2xl border border-teal-200">
+                            <div class="text-teal-600 font-bold text-lg mb-1">2. Dipetik (Plucked)</div>
+                            <p class="text-xs text-slate-600">Petikan dengan ujung jari atau plectrum/pick.</p>
+                            <span class="text-xs font-semibold text-teal-800 mt-2 block">Kunci SMK: Posisi jari manis dan telunjuk untuk arpeggio gitar.</span>
+                        </div>
+                        <div class="p-4 bg-sky-50 rounded-2xl border border-sky-200">
+                            <div class="text-sky-600 font-bold text-lg mb-1">3. Ditiup (Wind)</div>
+                            <p class="text-xs text-slate-600">Mengatur embouchure (posisi bibir) dan tiupan napas perut.</p>
+                            <span class="text-xs font-semibold text-sky-800 mt-2 block">Kunci SMK: Kontrol pernapasan diafragma pada Suling/Pianika.</span>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-2xl border border-purple-200">
+                            <div class="text-purple-600 font-bold text-lg mb-1">4. Digesek (Bowed)</div>
+                            <p class="text-xs text-slate-600">Gesekan busur (bow) dengan tekanan yang konsisten.</p>
+                            <span class="text-xs font-semibold text-purple-800 mt-2 block">Kunci SMK: Pengontrolan tekanan gesek pada Rebab & Biola.</span>
+                        </div>
+                        <div class="p-4 bg-amber-50 rounded-2xl border border-amber-200">
+                            <div class="text-amber-600 font-bold text-lg mb-1">5. Ditekan (Key Touch)</div>
+                            <p class="text-xs text-slate-600">Menekan bilah papan tuts dengan bobot jari yang rileks.</p>
+                            <span class="text-xs font-semibold text-amber-800 mt-2 block">Kunci SMK: Fingering 1-2-3-4-5 pada Keyboard / Piano.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECTION 2: AKTIVITAS -->
+        <section id="tab-aktivitas" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-orange-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="p-3 bg-teal-100 text-teal-600 rounded-2xl text-xl font-bold"><i class="fa-solid fa-gamepad"></i></span>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800">Aktivitas Latihan Pendengaran (Ear Training)</h3>
+                        <p class="text-xs text-slate-500">Dengarkan sampel bunyi synth di bawah ini, lalu tebak jenis bentuk gelombang bunyi tersebut!</p>
+                    </div>
+                </div>
+
+                <!-- Ear Training Quiz Activity -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 text-center max-w-xl mx-auto space-y-4">
+                    <p class="text-sm font-semibold text-slate-700">Langkah 1: Klik tombol di bawah untuk mendengarkan bunyi misteri!</p>
+                    <button onclick="playMysterySound()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-3 rounded-2xl shadow-md transition flex items-center justify-center gap-2 mx-auto">
+                        <i class="fa-solid fa-volume-high"></i> Putar Bunyi Misteri
+                    </button>
+
+                    <p class="text-sm font-semibold text-slate-700 mt-4">Langkah 2: Pilih karakter suara yang kamu dengar!</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button onclick="checkEarTraining('sine')" class="bg-white hover:bg-teal-50 border-2 border-teal-200 text-teal-800 p-3 rounded-xl font-bold text-sm transition">
+                            🌊 Halus & Murni (Sine)
+                        </button>
+                        <button onclick="checkEarTraining('square')" class="bg-white hover:bg-teal-50 border-2 border-teal-200 text-teal-800 p-3 rounded-xl font-bold text-sm transition">
+                            🕹️ Digital / Retro (Square)
+                        </button>
+                        <button onclick="checkEarTraining('sawtooth')" class="bg-white hover:bg-teal-50 border-2 border-teal-200 text-teal-800 p-3 rounded-xl font-bold text-sm transition">
+                            🎺 Tajam / Brass (Sawtooth)
+                        </button>
+                    </div>
+
+                    <div id="ear-feedback" class="hidden p-3 rounded-xl text-sm font-bold"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SIMULASI LAB -->
+        <section id="tab-simulasi" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-orange-100">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <h3 class="text-2xl font-bold font-heading text-slate-800"><i class="fa-solid fa-wave-square text-orange-500"></i> Virtual Audio Visualizer & Synth</h3>
+                        <p class="text-xs text-slate-500">Eksplorasi perubahan Amplitudo & Frekuensi Bunyi secara Real-Time!</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- OSCILLOSCOPE CANVAS -->
+                    <div class="lg:col-span-2 bg-slate-900 rounded-3xl p-4 shadow-xl flex flex-col justify-between min-h-[280px]">
+                        <div class="flex justify-between items-center text-xs text-slate-400 mb-2">
+                            <span><i class="fa-solid fa-chart-line text-teal-400"></i> Visualisasi Gelombang Sound Wave</span>
+                            <span id="hz-indicator" class="text-teal-400 font-mono font-bold">440 Hz</span>
+                        </div>
+                        
+                        <canvas id="oscilloscope" class="w-full h-44 bg-slate-950 rounded-2xl border border-slate-800"></canvas>
+
+                        <div class="flex justify-between items-center text-xs text-slate-400 mt-2">
+                            <span>Status: <span id="synth-status" class="text-amber-400 font-semibold">Siap</span></span>
+                            <span>Medium: Udara (Gunungkidul Standard)</span>
+                        </div>
+                    </div>
+
+                    <!-- CONTROLS -->
+                    <div class="bg-orange-50/60 p-5 rounded-3xl border border-orange-200 space-y-4">
+                        <h4 class="font-bold text-orange-900 text-sm uppercase tracking-wider"><i class="fa-solid fa-sliders"></i> Panel Kontrol Bunyi</h4>
+
+                        <!-- FREQUENCY -->
+                        <div>
+                            <label class="text-xs font-bold text-slate-700 flex justify-between">
+                                <span>Frekuensi (Pitch/Tinggi Nada)</span>
+                                <span id="freq-val" class="text-orange-600">440 Hz</span>
+                            </label>
+                            <input type="range" id="freq-slider" min="130" max="880" value="440" oninput="updateLabSynth()" class="w-full accent-orange-500 mt-1">
+                        </div>
+
+                        <!-- AMPLITUDE -->
+                        <div>
+                            <label class="text-xs font-bold text-slate-700 flex justify-between">
+                                <span>Amplitudo (Volume/Keras)</span>
+                                <span id="amp-val" class="text-orange-600">50%</span>
+                            </label>
+                            <input type="range" id="amp-slider" min="0" max="100" value="50" oninput="updateLabSynth()" class="w-full accent-orange-500 mt-1">
+                        </div>
+
+                        <!-- WAVEFORM SELECTOR -->
+                        <div>
+                            <label class="text-xs font-bold text-slate-700 block mb-1">Bentuk Gelombang (Timbre)</label>
+                            <select id="wave-type" onchange="updateLabSynth()" class="w-full bg-white border border-slate-300 rounded-xl p-2 text-xs font-semibold text-slate-700">
+                                <option value="sine">Sine Wave (Lembut/Suling)</option>
+                                <option value="square">Square Wave (Klarinet/Synth)</option>
+                                <option value="sawtooth">Sawtooth Wave (Gesekan Biola/Saxophone)</option>
+                                <option value="triangle">Triangle Wave (Xylophone/Flute)</option>
+                            </select>
+                        </div>
+
+                        <button id="lab-toggle-btn" onclick="toggleLabSynth()" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-2xl shadow-md transition text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-play"></i> Bunyikan Gelombang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MINI VIRTUAL KEYBOARD -->
+                <div class="mt-8 border-t border-slate-200 pt-6">
+                    <h4 class="font-bold text-slate-800 text-sm mb-3"><i class="fa-solid fa-keyboard text-teal-600"></i> Keyboard Virtual Seni Musik (C Major)</h4>
+                    <div class="flex justify-center gap-1 sm:gap-2 overflow-x-auto pb-2">
+                        <button onclick="playNote(261.63, 'Do')" class="w-12 h-36 bg-white hover:bg-amber-100 border-2 border-slate-300 rounded-b-xl flex flex-col justify-end p-2 text-center shadow font-bold text-slate-700 active:scale-95 transition">Do<br><span class="text-[10px] text-slate-400">C4</span></button>
+                        <button onclick="playNote(293.66, 'Re')" class="w-12 h-36 bg-white hover:bg-amber-100 border-2 border-slate-300 rounded-b-xl flex flex-col justify-end p-2 text-center shadow font-bold text-slate-700 active:scale-95 transition">Re<br><span class="text-[10px] text-slate-400">D4</span></button>
+                        <button onclick="playNote(329.63, 'Mi')" class="w-12 h-36 bg-white hover:bg-amber-100 border-2 border-slate-300 rounded-b-xl flex flex-col justify-end p-2 text-center shadow font-bold text-slate-700 active:scale-95 transition">Mi<br><span class="text-[10px] text-slate-400">E4</span></button>
+                        <button onclick="playNote(349.23, 'Fa')" class="w-12 h-36 bg-white hover:bg-amber-100 border-2 border-slate-300 rounded-b-xl flex flex-col justify-end p-2 text-center shadow font-bold text-slate-700 active:scale-95 transition">Fa<br><span class="text-[10px] text-slate-400">F4</span></button>
+                        <button onclick="playNote(392.00, 'Sol')" class="w-12 h-36 bg-white hover:bg-amber-100 border-2 border-slate-300 rounded-b-xl flex flex-col justify-end p-2 text-center shadow font-bold text-slate-700 active:scale-95 transition">Sol<br><span class="text-[10px] text-slate-400">G4</span></button>
+                        <button onclick="playNote(440.00, 'La')" class="w-12 h-36 bg-white hover:bg-amber-100 border-2 border-slate-300 rounded-b-xl flex flex-col justify-end p-2 text-center shadow font-bold text-slate-700 active:scale-95 transition">La<br><span class="text-[10px] text-slate-400">A4</span></button>
+                        <button onclick="playNote(493.88, 'Si')" class="w-12 h-36 bg-white hover:bg-amber-100 border-2 border-slate-300 rounded-b-xl flex flex-col justify-end p-2 text-center shadow font-bold text-slate-700 active:scale-95 transition">Si<br><span class="text-[10px] text-slate-400">B4</span></button>
+                        <button onclick="playNote(523.25, 'Do High')" class="w-12 h-36 bg-white hover:bg-amber-100 border-2 border-slate-300 rounded-b-xl flex flex-col justify-end p-2 text-center shadow font-bold text-slate-700 active:scale-95 transition">Do'<br><span class="text-[10px] text-slate-400">C5</span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: KUIS EVALUASI (10 SOAL) -->
+        <section id="tab-kuis" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-orange-100">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-100 pb-4 mb-6">
+                    <div>
+                        <span class="bg-orange-100 text-orange-600 text-xs px-3 py-1 rounded-full font-bold">Evaluasi Pembelajaran Kelas X</span>
+                        <h3 class="text-2xl font-bold font-heading text-slate-800 mt-1">Kuis Evaluasi Seni Musik (10 Soal)</h3>
+                        <p class="text-xs text-slate-500">3 Menjodohkan | 2 Drag & Drop | 2 Benar/Salah | 3 Pilihan Ganda</p>
+                    </div>
+                    <button onclick="resetAllQuiz()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-4 py-2 rounded-xl transition">
+                        <i class="fa-solid fa-rotate-right"></i> Reset Kuis
+                    </button>
+                </div>
+
+                <form id="quiz-form" onsubmit="event.preventDefault(); evaluateQuiz();" class="space-y-8">
+
+                    <!-- BAGIAN 1: MENJODOHKAN (SOAL 1 - 3) -->
+                    <div class="bg-amber-50/50 p-5 rounded-2xl border border-amber-200 space-y-4">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-amber-500 text-white font-bold px-2.5 py-0.5 rounded-lg text-xs">BAGIAN I</span>
+                            <h4 class="font-bold text-slate-800 text-sm">Menjodohkan Pasangan yang Tepat</h4>
+                        </div>
+
+                        <!-- SOAL 1 -->
+                        <div class="bg-white p-4 rounded-xl border border-amber-100">
+                            <p class="text-xs md:text-sm font-semibold text-slate-800 mb-2">1. Pasangkan Alat Musik dengan Kelompok Sumber Bunyi Hornbostel-Sachs:</p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="text-xs text-slate-600 block mb-1">A. Suling Bambu Gunungkidul</label>
+                                    <select id="q1-a" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs font-semibold">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="aerofon">Aerofon</option>
+                                        <option value="idiofon">Idiofon</option>
+                                        <option value="kordofon">Kordofon</option>
+                                        <option value="membranofon">Membranofon</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-600 block mb-1">B. Kendang Jawa</label>
+                                    <select id="q1-b" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs font-semibold">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="aerofon">Aerofon</option>
+                                        <option value="idiofon">Idiofon</option>
+                                        <option value="kordofon">Kordofon</option>
+                                        <option value="membranofon">Membranofon</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-600 block mb-1">C. Bonang Gamelan</label>
+                                    <select id="q1-c" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs font-semibold">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="aerofon">Aerofon</option>
+                                        <option value="idiofon">Idiofon</option>
+                                        <option value="kordofon">Kordofon</option>
+                                        <option value="membranofon">Membranofon</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SOAL 2 -->
+                        <div class="bg-white p-4 rounded-xl border border-amber-100">
+                            <p class="text-xs md:text-sm font-semibold text-slate-800 mb-2">2. Pasangkan Istilah Fisika Bunyi dengan Definisi Musikalnya:</p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="text-xs text-slate-600 block mb-1">A. Frekuensi Gelombang</label>
+                                    <select id="q2-a" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs font-semibold">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="tinggi">Tinggi / Rendah Nada</option>
+                                        <option value="keras">Keras / Lembut Suara</option>
+                                        <option value="warna">Warna Suara Khusus</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-600 block mb-1">B. Amplitudo Gelombang</label>
+                                    <select id="q2-b" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs font-semibold">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="tinggi">Tinggi / Rendah Nada</option>
+                                        <option value="keras">Keras / Lembut Suara</option>
+                                        <option value="warna">Warna Suara Khusus</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-600 block mb-1">C. Timbre Suara</label>
+                                    <select id="q2-c" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs font-semibold">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="tinggi">Tinggi / Rendah Nada</option>
+                                        <option value="keras">Keras / Lembut Suara</option>
+                                        <option value="warna">Warna Suara Khusus</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SOAL 3 -->
+                        <div class="bg-white p-4 rounded-xl border border-amber-100">
+                            <p class="text-xs md:text-sm font-semibold text-slate-800 mb-2">3. Pasangkan Alat Musik dengan Teknik Memainkannya yang Benar:</p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="text-xs text-slate-600 block mb-1">A. Gitar Akustik</label>
+                                    <select id="q3-a" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs font-semibold">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="petik">Dipetik / Strumming</option>
+                                        <option value="gesek">Digesek dengan Busur</option>
+                                        <option value="pukul">Dipukul dengan Tangan</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-600 block mb-1">B. Rebab Jawa</label>
+                                    <select id="q3-b" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs font-semibold">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="petik">Dipetik / Strumming</option>
+                                        <option value="gesek">Digesek dengan Busur</option>
+                                        <option value="pukul">Dipukul dengan Tangan</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-600 block mb-1">C. Kendang Ciblon</label>
+                                    <select id="q3-c" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs font-semibold">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="petik">Dipetik / Strumming</option>
+                                        <option value="gesek">Digesek dengan Busur</option>
+                                        <option value="pukul">Dipukul dengan Tangan</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN 2: DRAG AND DROP (SOAL 4 - 5) -->
+                    <div class="bg-teal-50/50 p-5 rounded-2xl border border-teal-200 space-y-4">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-teal-600 text-white font-bold px-2.5 py-0.5 rounded-lg text-xs">BAGIAN II</span>
+                            <h4 class="font-bold text-slate-800 text-sm">Drag & Drop (Kelompokkan & Urutkan)</h4>
+                        </div>
+
+                        <!-- SOAL 4 -->
+                        <div class="bg-white p-4 rounded-xl border border-teal-100">
+                            <p class="text-xs md:text-sm font-semibold text-slate-800 mb-2">4. Pindahkan nama alat musik ke dalam wadah Kategori yang tepat:</p>
+
+                            <!-- DRAGGABLE ITEMS -->
+                            <div class="flex flex-wrap gap-2 mb-4 p-3 bg-slate-100 rounded-xl" id="drag-source-q4">
+                                <span drag-item="item-pianika" draggable="true" ondragstart="drag(event)" class="drag-item bg-teal-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">Pianika</span>
+                                <span drag-item="item-angklung" draggable="true" ondragstart="drag(event)" class="drag-item bg-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">Angklung</span>
+                                <span drag-item="item-rebana" draggable="true" ondragstart="drag(event)" class="drag-item bg-rose-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">Rebana</span>
+                            </div>
+
+                            <!-- DROP ZONES -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <div ondrop="drop(event, 'aerofon')" ondragover="allowDrop(event)" class="drop-zone border-2 border-dashed border-teal-300 p-3 rounded-xl min-h-[70px] bg-teal-50/30 text-center">
+                                    <span class="text-xs font-bold text-teal-800 block mb-1">AEROFON</span>
+                                    <div id="drop-aerofon" class="flex flex-wrap gap-1 justify-center"></div>
+                                </div>
+                                <div ondrop="drop(event, 'idiofon')" ondragover="allowDrop(event)" class="drop-zone border-2 border-dashed border-amber-300 p-3 rounded-xl min-h-[70px] bg-amber-50/30 text-center">
+                                    <span class="text-xs font-bold text-amber-800 block mb-1">IDIOFON</span>
+                                    <div id="drop-idiofon" class="flex flex-wrap gap-1 justify-center"></div>
+                                </div>
+                                <div ondrop="drop(event, 'membranofon')" ondragover="allowDrop(event)" class="drop-zone border-2 border-dashed border-rose-300 p-3 rounded-xl min-h-[70px] bg-rose-50/30 text-center">
+                                    <span class="text-xs font-bold text-rose-800 block mb-1">MEMBRANOFON</span>
+                                    <div id="drop-membranofon" class="flex flex-wrap gap-1 justify-center"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SOAL 5 -->
+                        <div class="bg-white p-4 rounded-xl border border-teal-100">
+                            <p class="text-xs md:text-sm font-semibold text-slate-800 mb-2">5. Pilih urutan tingkat dinamika musik dari yang **Paling Lembut** ke **Paling Keras**:</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <label class="flex items-center gap-2 border p-3 rounded-xl cursor-pointer hover:bg-slate-50 text-xs font-semibold">
+                                    <input type="radio" name="q5" value="wrong1" class="accent-teal-600">
+                                    <span>Forte → Mezzo Forte → Piano → Pianissimo</span>
+                                </label>
+                                <label class="flex items-center gap-2 border p-3 rounded-xl cursor-pointer hover:bg-slate-50 text-xs font-semibold">
+                                    <input type="radio" name="q5" value="correct" class="accent-teal-600">
+                                    <span>Pianissimo (pp) → Piano (p) → Mezzo Forte (mf) → Forte (f)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN 3: BENAR / SALAH (SOAL 6 - 7) -->
+                    <div class="bg-sky-50/50 p-5 rounded-2xl border border-sky-200 space-y-4">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-sky-600 text-white font-bold px-2.5 py-0.5 rounded-lg text-xs">BAGIAN III</span>
+                            <h4 class="font-bold text-slate-800 text-sm">Pernyataan Benar atau Salah</h4>
+                        </div>
+
+                        <!-- SOAL 6 -->
+                        <div class="bg-white p-4 rounded-xl border border-sky-100">
+                            <p class="text-xs md:text-sm font-semibold text-slate-800 mb-2">
+                                6. "Bunyi desah (noise) memiliki frekuensi getaran yang sangat teratur sehingga memiliki tinggi nada yang jelas."
+                            </p>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                                    <input type="radio" name="q6" value="benar" class="accent-sky-600"> Benar
+                                </label>
+                                <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                                    <input type="radio" name="q6" value="salah" class="accent-sky-600"> Salah
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- SOAL 7 -->
+                        <div class="bg-white p-4 rounded-xl border border-sky-100">
+                            <p class="text-xs md:text-sm font-semibold text-slate-800 mb-2">
+                                7. "Alat musik Pianika tergolong ke dalam jenis Aerofon karena suara dihasilkan dari getaran udara yang ditiupkan ke dalamnya."
+                            </p>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                                    <input type="radio" name="q7" value="benar" class="accent-sky-600"> Benar
+                                </label>
+                                <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                                    <input type="radio" name="q7" value="salah" class="accent-sky-600"> Salah
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN 4: PILIHAN GANDA (SOAL 8 - 10) -->
+                    <div class="bg-purple-50/50 p-5 rounded-2xl border border-purple-200 space-y-4">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-purple-600 text-white font-bold px-2.5 py-0.5 rounded-lg text-xs">BAGIAN IV</span>
+                            <h4 class="font-bold text-slate-800 text-sm">Pilihan Ganda</h4>
+                        </div>
+
+                        <!-- SOAL 8 -->
+                        <div class="bg-white p-4 rounded-xl border border-purple-100">
+                            <p class="text-xs md:text-sm font-semibold text-slate-800 mb-2">
+                                8. Unsur musik yang mengukur cepat atau lambatnya suatu lagu dinyanyikan dalam hitungan ketukan per menit (BPM) dinamakan...
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium">
+                                <label class="p-2.5 border rounded-lg hover:bg-purple-50 flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="q8" value="a" class="accent-purple-600"> A. Harmoni
+                                </label>
+                                <label class="p-2.5 border rounded-lg hover:bg-purple-50 flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="q8" value="b" class="accent-purple-600"> B. Tempo
+                                </label>
+                                <label class="p-2.5 border rounded-lg hover:bg-purple-50 flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="q8" value="c" class="accent-purple-600"> C. Timbre
+                                </label>
+                                <label class="p-2.5 border rounded-lg hover:bg-purple-50 flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="q8" value="d" class="accent-purple-600"> D. Tangga Nada
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- SOAL 9 -->
+                        <div class="bg-white p-4 rounded-xl border border-purple-100">
+                            <p class="text-xs md:text-sm font-semibold text-slate-800 mb-2">
+                                9. Dalam pertunjukan musik Campursari khas Gunungkidul, teknik utama yang digunakan penabuh Kendang untuk menghasilkan bunyi 'Tak' dan 'Dhung' adalah...
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium">
+                                <label class="p-2.5 border rounded-lg hover:bg-purple-50 flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="q9" value="a" class="accent-purple-600"> A. Memetik dawai dengan pick plastik
+                                </label>
+                                <label class="p-2.5 border rounded-lg hover:bg-purple-50 flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="q9" value="b" class="accent-purple-600"> B. Memukul membran kulit dengan kombinasi telapak & jari tangan
+                                </label>
+                                <label class="p-2.5 border rounded-lg hover:bg-purple-50 flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="q9" value="c" class="accent-purple-600"> C. Meniup lubang udara dengan napas dada
+                                </label>
+                                <label class="p-2.5 border rounded-lg hover:bg-purple-50 flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="q9" value="d" class="accent-purple-600"> D. Menggesek dawai dengan gesekan kayu berlapis arsir
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- SOAL 10 -->
+                        <div class="bg-white p-4 rounded-xl border border-purple-100">
+                            <p class="text-xs md:text-sm font-semibold text-slate-800 mb-2">
+                                10. Jika suatu gelombang bunyi memiliki jumlah getaran per detik (Hertz) yang semakin tinggi, maka nada yang dihasilkan akan terdengar semakin...
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium">
+                                <label class="p-2.5 border rounded-lg hover:bg-purple-50 flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="q10" value="a" class="accent-purple-600"> A. Rendah / Bass
+                                </label>
+                                <label class="p-2.5 border rounded-lg hover:bg-purple-50 flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="q10" value="b" class="accent-purple-600"> B. Tinggi / Melengking
+                                </label>
+                                <label class="p-2.5 border rounded-lg hover:bg-purple-50 flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="q10" value="c" class="accent-purple-600"> C. Lembut / Pianissimo
+                                </label>
+                                <label class="p-2.5 border rounded-lg hover:bg-purple-50 flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="q10" value="d" class="accent-purple-600"> D. Serak / Kebisingan
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUBMIT BUTTON -->
+                    <div class="text-center pt-4">
+                        <button type="submit" class="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold px-10 py-4 rounded-2xl text-base shadow-xl transition transform hover:scale-105">
+                            <i class="fa-solid fa-paper-plane"></i> Selesaikan Kuis & Lihat Nilai
+                        </button>
+                    </div>
+                </form>
+
+                <!-- RESULT MODAL BOX -->
+                <div id="quiz-result-card" class="hidden mt-8 p-6 bg-gradient-to-br from-teal-500 to-emerald-700 text-white rounded-3xl shadow-2xl text-center space-y-4">
+                    <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto text-4xl shadow-inner">
+                        🏆
+                    </div>
+                    <h4 class="text-2xl font-bold font-heading">Hasil Evaluasi Seni Musik</h4>
+                    <div class="text-6xl font-black font-heading text-amber-300" id="final-score">0</div>
+                    <p class="text-sm text-teal-100 max-w-md mx-auto" id="quiz-feedback-text">
+                        Selamat! Kamu telah menyelesaikan seluruh rangkaian evaluasi materi bunyi dan instrumen musik!
+                    </p>
+                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-white text-teal-800 font-bold px-6 py-2.5 rounded-xl shadow hover:bg-teal-50 transition text-sm">
+                        Kembali ke Atas
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-6 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs space-y-2">
+            <p class="font-semibold text-slate-300">Media Pembelajaran Interaktif (MPI) Seni Musik Kelas X SMKN 1 Gedangsari</p>
+            <p>Dikembangkan khusus untuk Pembelajaran Seni Budaya & Musik SMKN 1 Gedangsari, Gunungkidul</p>
+            <p class="text-slate-600">© 2026 - Didukung Web Audio API & Interactive Visualizer</p>
+        </div>
+    </footer>
+
+    <script>
+        /* WEB AUDIO API ENGINE */
+        let audioCtx = null;
+        let labOsc = null;
+        let labGain = null;
+        let isLabPlaying = false;
+        let metronomeInterval = null;
+        let isMetronomePlaying = false;
+        let earMysteryType = 'sine';
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Play Synth Tone (Materi Demo)
+        function playSynthTone(type, freq) {
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.2);
+        }
+
+        // Virtual Keyboard Note Playback
+        function playNote(freq, noteName) {
+            initAudio();
+            playSynthTone('triangle', freq);
+        }
+
+        // METRONOME LOGIC
+        function toggleMetronome() {
+            initAudio();
+            const btn = document.getElementById('metronome-btn');
+            if (isMetronomePlaying) {
+                clearInterval(metronomeInterval);
+                isMetronomePlaying = false;
+                btn.innerHTML = '<i class="fa-solid fa-play"></i> Start Metronom';
+                btn.classList.replace('bg-rose-500', 'bg-orange-500');
+            } else {
+                isMetronomePlaying = true;
+                btn.innerHTML = '<i class="fa-solid fa-stop"></i> Stop Metronom';
+                btn.classList.replace('bg-orange-500', 'bg-rose-500');
+                runMetronome();
+            }
+        }
+
+        function updateTempo(val) {
+            document.getElementById('bpm-display').innerText = val + ' BPM';
+            let label = 'Moderato (Sedang)';
+            if (val < 90) label = 'Adagio / Andante (Lambat)';
+            else if (val > 140) label = 'Allegro / Presto (Cepat)';
+            document.getElementById('tempo-label').innerText = label;
+
+            if (isMetronomePlaying) {
+                clearInterval(metronomeInterval);
+                runMetronome();
+            }
+        }
+
+        function runMetronome() {
+            const bpm = document.getElementById('bpm-slider').value;
+            const intervalMs = (60 / bpm) * 1000;
+            metronomeInterval = setInterval(() => {
+                playSynthTone('sine', 880);
+            }, intervalMs);
+        }
+
+        // EAR TRAINING ACTIVITY
+        function playMysterySound() {
+            initAudio();
+            const types = ['sine', 'square', 'sawtooth'];
+            earMysteryType = types[Math.floor(Math.random() * types.length)];
+            playSynthTone(earMysteryType, 440);
+            
+            const fb = document.getElementById('ear-feedback');
+            fb.classList.add('hidden');
+        }
+
+        function checkEarTraining(selected) {
+            const fb = document.getElementById('ear-feedback');
+            fb.classList.remove('hidden');
+            if (selected === earMysteryType) {
+                fb.className = 'p-3 rounded-xl text-sm font-bold bg-emerald-100 text-emerald-800 border border-emerald-300';
+                fb.innerHTML = '🎉 Jawaban Tepat! Karakter suaranya cocok dengan jenis ' + selected.toUpperCase() + '.';
+            } else {
+                fb.className = 'p-3 rounded-xl text-sm font-bold bg-rose-100 text-rose-800 border border-rose-300';
+                fb.innerHTML = '❌ Kurang pas! Coba putar kembali dan rasakan ketajaman atau kelembutan suaranya.';
+            }
+        }
+
+        /* SIMULASI LAB & OSCILLOSCOPE */
+        const canvas = document.getElementById('oscilloscope');
+        const canvasCtx = canvas.getContext('2d');
+
+        function toggleLabSynth() {
+            initAudio();
+            const btn = document.getElementById('lab-toggle-btn');
+            const status = document.getElementById('synth-status');
+
+            if (isLabPlaying) {
+                if (labOsc) labOsc.stop();
+                isLabPlaying = false;
+                btn.innerHTML = '<i class="fa-solid fa-play"></i> Bunyikan Gelombang';
+                btn.classList.replace('bg-rose-500', 'bg-orange-500');
+                status.innerText = 'Diberhentikan';
+                status.className = 'text-amber-400 font-semibold';
+            } else {
+                labOsc = audioCtx.createOscillator();
+                labGain = audioCtx.createGain();
+                updateLabSynth();
+
+                labOsc.connect(labGain);
+                labGain.connect(audioCtx.destination);
+                labOsc.start();
+                isLabPlaying = true;
+                btn.innerHTML = '<i class="fa-solid fa-stop"></i> Matikan Gelombang';
+                btn.classList.replace('bg-orange-500', 'bg-rose-500');
+                status.innerText = 'Aktif Bergetar';
+                status.className = 'text-emerald-400 font-semibold';
+            }
+        }
+
+        function updateLabSynth() {
+            const freq = document.getElementById('freq-slider').value;
+            const amp = document.getElementById('amp-slider').value;
+            const wave = document.getElementById('wave-type').value;
+
+            document.getElementById('freq-val').innerText = freq + ' Hz';
+            document.getElementById('amp-val').innerText = amp + '%';
+            document.getElementById('hz-indicator').innerText = freq + ' Hz';
+
+            if (isLabPlaying && labOsc && labGain) {
+                labOsc.type = wave;
+                labOsc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                labGain.gain.setValueAtTime(amp / 100 * 0.3, audioCtx.currentTime);
+            }
+            drawWaveform(freq, amp, wave);
+        }
+
+        function drawWaveform(freq, amp, wave) {
+            const width = canvas.width = canvas.clientWidth;
+            const height = canvas.height = canvas.clientHeight;
+            canvasCtx.clearRect(0, 0, width, height);
+
+            canvasCtx.lineWidth = 3;
+            canvasCtx.strokeStyle = '#2A9D8F';
+            canvasCtx.beginPath();
+
+            const cycles = freq / 80;
+            const amplitudeY = (amp / 100) * (height / 3);
+
+            for (let x = 0; x < width; x++) {
+                const angle = (x / width) * cycles * Math.PI * 2;
+                let y = height / 2;
+
+                if (wave === 'sine') {
+                    y += Math.sin(angle) * amplitudeY;
+                } else if (wave === 'square') {
+                    y += (Math.sin(angle) >= 0 ? 1 : -1) * amplitudeY;
+                } else if (wave === 'sawtooth') {
+                    y += ((angle % (Math.PI * 2)) / Math.PI - 1) * amplitudeY;
+                } else if (wave === 'triangle') {
+                    y += (Math.abs((angle % (Math.PI * 2)) / Math.PI - 1) * 2 - 1) * amplitudeY;
+                }
+
+                if (x === 0) canvasCtx.moveTo(x, y);
+                else canvasCtx.lineTo(x, y);
+            }
+            canvasCtx.stroke();
+        }
+
+        // Draw initial flat wave on load
+        window.addEventListener('load', () => {
+            drawWaveform(440, 50, 'sine');
+        });
+
+        /* DRAG AND DROP LOGIC */
+        function allowDrop(ev) {
+            ev.preventDefault();
+            ev.currentTarget.classList.add('highlight');
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.getAttribute('drag-item'));
+        }
+
+        function drop(ev, category) {
+            ev.preventDefault();
+            ev.currentTarget.classList.remove('highlight');
+            const itemId = ev.dataTransfer.getData("text");
+            const draggedEl = document.querySelector(`[drag-item="${itemId}"]`);
+            if (draggedEl) {
+                const dropTarget = document.getElementById(`drop-${category}`);
+                dropTarget.appendChild(draggedEl);
+            }
+        }
+
+        /* NAVIGATION TABS */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-orange-600');
+                btn.classList.add('bg-white/20', 'text-white');
+            });
+
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            activeBtn.classList.remove('bg-white/20', 'text-white');
+            activeBtn.classList.add('bg-white', 'text-orange-600');
+        }
+
+        function switchSubMateri(subId) {
+            document.querySelectorAll('.submateri-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`submateri-${subId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.submateri-btn').forEach(btn => {
+                btn.classList.remove('bg-orange-500', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-700');
+            });
+
+            const activeSub = document.getElementById(`subnav-${subId}`);
+            activeSub.classList.remove('bg-white', 'text-slate-700');
+            activeSub.classList.add('bg-orange-500', 'text-white');
+        }
+
+        /* EVALUASI KUIS (10 SOAL EVALUATION) */
+        function evaluateQuiz() {
+            let score = 0;
+
+            // Q1: Menjodohkan (30 pt)
+            if (document.getElementById('q1-a').value === 'aerofon') score += 3.3;
+            if (document.getElementById('q1-b').value === 'membranofon') score += 3.3;
+            if (document.getElementById('q1-c').value === 'idiofon') score += 3.4;
+
+            // Q2: Menjodohkan (10 pt)
+            if (document.getElementById('q2-a').value === 'tinggi') score += 3.3;
+            if (document.getElementById('q2-b').value === 'keras') score += 3.3;
+            if (document.getElementById('q2-c').value === 'warna') score += 3.4;
+
+            // Q3: Menjodohkan (10 pt)
+            if (document.getElementById('q3-a').value === 'petik') score += 3.3;
+            if (document.getElementById('q3-b').value === 'gesek') score += 3.3;
+            if (document.getElementById('q3-c').value === 'pukul') score += 3.4;
+
+            // Q4: Drag & Drop (10 pt)
+            const aerofonBox = document.getElementById('drop-aerofon');
+            const idiofonBox = document.getElementById('drop-idiofon');
+            const membranofonBox = document.getElementById('drop-membranofon');
+
+            if (aerofonBox.querySelector('[drag-item="item-pianika"]')) score += 3.3;
+            if (idiofonBox.querySelector('[drag-item="item-angklung"]')) score += 3.3;
+            if (membranofonBox.querySelector('[drag-item="item-rebana"]')) score += 3.4;
+
+            // Q5: Drag/Order Dinamika (10 pt)
+            const q5Val = document.querySelector('input[name="q5"]:checked')?.value;
+            if (q5Val === 'correct') score += 10;
+
+            // Q6: True / False (10 pt)
+            const q6Val = document.querySelector('input[name="q6"]:checked')?.value;
+            if (q6Val === 'salah') score += 10;
+
+            // Q7: True / False (10 pt)
+            const q7Val = document.querySelector('input[name="q7"]:checked')?.value;
+            if (q7Val === 'benar') score += 10;
+
+            // Q8: Multiple Choice (10 pt)
+            const q8Val = document.querySelector('input[name="q8"]:checked')?.value;
+            if (q8Val === 'b') score += 10;
+
+            // Q9: Multiple Choice (10 pt)
+            const q9Val = document.querySelector('input[name="q9"]:checked')?.value;
+            if (q9Val === 'b') score += 10;
+
+            // Q10: Multiple Choice (10 pt)
+            const q10Val = document.querySelector('input[name="q10"]:checked')?.value;
+            if (q10Val === 'b') score += 10;
+
+            const finalScore = Math.round(score);
+            document.getElementById('final-score').innerText = finalScore;
+
+            const card = document.getElementById('quiz-result-card');
+            card.classList.remove('hidden');
+
+            const feedbackText = document.getElementById('quiz-feedback-text');
+            if (finalScore >= 85) {
+                feedbackText.innerText = "Luar biasa! Kamu sangat menguasai konsep bunyi, sumber bunyi, dan teknik musik SMK dengan sempurna!";
+            } else if (finalScore >= 65) {
+                feedbackText.innerText = "Bagus sekali! Pemahamanmu sudah baik, teruskan latihan pada bagian instrumen dan simulasi gelombang!";
+            } else {
+                feedbackText.innerText = "Tetap semangat! Pelajari kembali materi dasar dan coba simulasi lab bunyi di menu utama.";
+            }
+
+            card.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetAllQuiz() {
+            document.getElementById('quiz-form').reset();
+            document.getElementById('quiz-result-card').classList.add('hidden');
+
+            // Reset drag and drop elements
+            const source = document.getElementById('drag-source-q4');
+            document.querySelectorAll('[drag-item]').forEach(el => source.appendChild(el));
+        }
+    </script>
+</body>
+</html>
